@@ -1,0 +1,100 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>غرفة التحكم</title>
+<link rel="stylesheet" href="/control-room/room.css">
+</head>
+<body>
+<!-- تسجيل الدخول -->
+<div class="loginwrap" id="loginwrap">
+  <form class="login" id="loginform" autocomplete="on">
+    <h1>غرفة التحكم</h1>
+    <div class="sub">الدخول للأدمن بس. الصفحة دي مش مربوطة بأي لينك في الموقع.</div>
+    <div class="err" id="err"></div>
+    <label for="email">البريد</label>
+    <input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+    <label for="pass">الباسورد</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button type="submit" id="loginbtn">دخول</button>
+    <div class="note">نسيت الباسورد؟ يتغيّر من Supabase → Authentication → Users.<br>ده لينك مخفي: محدش يوصله غيرك.</div>
+  </form>
+</div>
+
+<!-- لوحة التحكم -->
+<div id="dash" class="hidden">
+  <div class="dashhead">
+    <div class="who">
+      <div class="av" id="avatar">گ</div>
+      <div><b id="adminname">—</b><small id="lastlogin">—</small></div>
+    </div>
+    <div class="acts">
+      <button id="view-site" type="button">فتح الموقع</button>
+      <button id="new-page" class="primary" type="button">+ صفحة جديدة</button>
+      <button id="logout" type="button">خروج</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="on" data-tab="overview" type="button">نظرة عامة</button>
+    <button data-tab="pages" type="button">الصفحات</button>
+    <button data-tab="settings" type="button">الإعدادات</button>
+  </div>
+
+  <div class="dashgrid">
+    <div id="tab-overview">
+      <div class="cards">
+        <div class="card"><div class="k">زيارات ٧ أيام</div><div class="v" id="m-visits">0</div><div class="spark" id="m-spark"></div></div>
+        <div class="card"><div class="k">تعديلات ٧ أيام</div><div class="v" id="m-edits">0</div><div class="s" id="m-edits-sub">—</div></div>
+        <div class="card"><div class="k">آخر دخول</div><div class="v" id="m-login" style="font-size:20px;font-family:var(--f-body);font-weight:600">—</div><div class="s" id="m-login-sub">—</div></div>
+        <div class="card"><div class="k">الصفحات</div><div class="v" id="m-pages">0</div><div class="s" id="m-pages-sub">—</div></div>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <div class="ph"><h2>الصفحات وحالتها</h2><span class="hint" id="health-hint">—</span></div>
+          <table><thead><tr><th>الصفحة</th><th>الحالة</th><th>آخر تعديل</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <div class="panel">
+          <div class="ph"><h2>آخر النشاط</h2></div>
+          <ul class="feed" id="feed"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pages" class="hidden">
+      <div class="panel">
+        <div class="ph"><h2>كل الصفحات</h2><span class="hint">اضغط «تعديل» تفتح الصفحة في وضع التعديل</span></div>
+        <table><thead><tr><th>العنوان</th><th>الرابط</th><th>بلوكات</th><th>آخر تعديل</th><th></th></tr></thead><tbody id="rows-all"></tbody></table>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="hidden">
+      <div class="panel">
+        <div class="ph"><h2>الهوية والألوان</h2><span class="hint">بتتغير في الموقع على طول</span></div>
+        <div class="setrow"><div class="lab">اسم الموقع<small>اللي يظهر في التاب والهيدر</small></div><input type="text" id="s-sitename"></div>
+        <div class="setrow"><div class="lab">اسم الأدمن<small>اللي يظهر في غرفة التحكم</small></div><input type="text" id="s-adminname"></div>
+        <div class="setrow"><div class="lab">الخلفية</div><input type="color" id="s-bg"></div>
+        <div class="setrow"><div class="lab">لون النص</div><input type="color" id="s-ink"></div>
+        <div class="setrow"><div class="lab">لون التمييز</div><input type="color" id="s-accent"></div>
+        <div class="setrow"><div class="lab"></div><button class="linkbtn" id="save-settings" type="button">حفظ الإعدادات</button></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>الباسورد</h2><span class="hint">بعد التغيير سجّل دخول تاني</span></div>
+        <div class="setrow"><div class="lab">باسورد جديد<small>١٠ حروف على الأقل</small></div><input type="password" id="s-pass" placeholder="••••••••"></div>
+        <div class="setrow"><div class="lab"></div><button class="linkbtn" id="save-pass" type="button">تغيير الباسورد</button></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h2>الرابط المخفي</h2></div>
+        <div class="setrow"><div class="lab">المسار الحالي<small>غيّره في config.js قبل النشر</small></div><code id="s-path" style="font-family:var(--f-mono);font-size:12px"></code></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/config.js"></script>
+<script src="/assets/seed.js"></script>
+<script src="/control-room/store.js"></script>
+<script src="/control-room/room.js"></script>
+</body>
+</html>

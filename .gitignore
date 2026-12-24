@@ -1,0 +1,8 @@
+shots/
+sqlchunks/
+copy/
+previews/
+dirs/
+fonts/
+render.py
+*.log
