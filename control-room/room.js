@@ -72,7 +72,7 @@
   }
 
   function bind() {
-    $("#view-site").onclick = () => { location.href = "/"; };
+    $("#view-site").onclick = () => { location.href = "index.html"; };
     $("#new-page").onclick = async () => {
       const title = prompt("اسم الصفحة الجديدة؟");
       if (!title) return;
