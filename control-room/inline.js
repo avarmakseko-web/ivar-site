@@ -11,6 +11,7 @@
   }
 
   function bind(el, block) {
+    if (!S.isAdmin()) return;
     el.dataset.block = block.id;
     if (!String(block.value || "").trim()) el.classList.add("empty");
     const pen = document.createElement("button");

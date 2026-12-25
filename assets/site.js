@@ -42,7 +42,7 @@
     });
 
     if (S.isAdmin()) { CR.adminBar(); }
-    else { $(".hero h1").querySelectorAll(".pen").forEach((n) => n.remove()); await S.log("visit", { page: slug || "home" }); }
+    else { document.querySelectorAll(".pen,.editbox,.adminbar").forEach((n) => n.remove()); await S.log("visit", { page: slug || "home" }); }
   }
   document.addEventListener("DOMContentLoaded", boot);
 })();
