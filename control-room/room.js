@@ -61,7 +61,7 @@
     $("#s-bg").value = t.bg || "#f4ecdc";
     $("#s-ink").value = t.ink || "#1c1710";
     $("#s-accent").value = t.accent || "#a2412a";
-    $("#s-path").textContent = "/" + CFG.adminPath;
+    $("#s-path").textContent = CFG.adminPath + ".html";
 
     document.querySelectorAll("[data-edit]").forEach((b) => {
       b.onclick = () => {

@@ -74,7 +74,7 @@
       e.currentTarget.classList.toggle("on", on);
     };
     document.getElementById("cr-add").onclick = addPageModal;
-    document.getElementById("cr-dash").onclick = () => { location.href = "/" + CFG.adminPath; };
+    document.getElementById("cr-dash").onclick = () => { location.href = CFG.adminPath + ".html"; };
     document.getElementById("cr-out").onclick = async () => { await S.signOut(); location.reload(); };
   }
 

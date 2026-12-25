@@ -30,7 +30,7 @@
     if (!data) { document.querySelector("main").innerHTML = '<div class="wrap" style="padding:80px 0"><h1>الصفحة مش موجودة</h1></div>'; return; }
     const pages = await S.pages(S.isAdmin());
     $("nav.site").innerHTML = pages.filter((p) => p.published).map((p) =>
-      `<a href="${p.slug ? "/" + p.slug : "/"}" class="${(p.slug || "") === slug ? "on" : ""}">${p.nav_label || p.title}</a>`).join("");
+      `<a href="${p.slug ? "page.html?slug=" + p.slug : "index.html"}" class="${(p.slug || "") === slug ? "on" : ""}">${p.nav_label || p.title}</a>`).join("");
     $("#brand-name").textContent = settings.site_name || CFG.brand.name;
     document.title = (data.page.title || settings.site_name) + " — " + (settings.site_name || CFG.brand.name);
 
